@@ -1,30 +1,32 @@
 # XUYANG STUDIO
 
-專業影視創作工作站 V3。保留原有 82 項視覺選項、場域照片與註記、逐鏡設定、全片預設、腳本版本、復原、備份／匯入與 PPTX 輸出。不串接任何 AI API；指令工作台僅產生文字，需手動使用。
+腳本與拍攝規劃系統 V3.1。正式採用 **GitHub Pages**，不使用 Netlify，不串接任何 AI API。
 
-## 專案結構
+網站入口：https://lmc12x2.github.io/xuyang-studio/ （啟用 Pages 並部署成功後可用）。
 
-- `index.html`：自包含前端，內含 PptxGenJS。
-- `worker.mjs`：同源 API、身份檢查、輸入驗證與版本衝突保護。
-- `migration.sql`：D1 schema；發布使用 `dist/drizzle/0000_studio.sql`（build 產生）。
-- `build.mjs`：建立 `dist/server/index.js`。
-- `preview.mjs`：開發用本機伺服器，使用 Node SQLite；模擬身份僅存在於此檔，絕不打包到正式 Worker。
-- `state.test.mjs`：持久化、身份隔離、並行版本衝突、跨站防護與語法測試。
+## 功能
 
-## 執行
+- 多專案管理、複製、復原與命名版本。
+- 廣告、故事、訪談、教學四種規則式腳本骨架。
+- 場域照片上傳與註記，照片可綁定分鏡。
+- 逐鏡安排畫面、演員動作、台詞、秒數、場地、道具、燈位與後製。
+- 視覺選項庫：景別、機位、運鏡、構圖、燈光、調色、焦段、剪輯、素材與聲音。
+- 全片預設、逐鏡覆寫、鏡頭鎖定與排序。
+- 腳本總覽、拍攝執行順序、CSV 及 PPTX 輸出。
+- 手動創作指令整理及分鏡 JSON 匯入；沒有 AI 自動生成或圖片辨識。
 
-Node 26：`npm test`、`npm run build`、`npm run dev`。沒有第三方套件安裝需求。
+## 資料保存
 
-## 部署設定
+照片與腳本保存在**目前裝置、目前瀏覽器**的 IndexedDB。使用網站不會把內容上傳至 GitHub。清除網站資料或使用無痕視窗可能失去內容，請定期下載備份。
 
-Sites owner-private，D1 binding `DB`、R2 binding `BUCKET`。`studio_state` 表只保存版本與物件索引，完整專案（含照片）存放 R2。API 以平台身份 header 隔離每個使用者。不得將未加額外身份驗證的 API 部署到不提供可信平台身份的公開主機。
+跨裝置請使用「備份」匯出 JSON，再於另一裝置「匯入」。GitHub Pages 沒有伺服器資料庫，因此此版沒有雲端同步。也不支援兩個分頁同時編輯同一份資料。
 
-先套用 migration，再發布 `dist/server/index.js`。`hosting.json` 的 project_id 必須與部署目的專案一致。
+## 部署
 
-雲端 API 每份資料上限 25 MB。衝突時停止自動上傳，先備份本機再重新整理，避免覆蓋另一裝置資料。本機 localStorage 備份受瀏覽器容量限制；大圖片專案應下載備份。同步採整份工作區，適用單人跨裝置使用，並非多人即時協作。
+GitHub → Settings → Pages → Deploy from a branch → `main` → `/ (root)`。入口是根目錄 `index.html`，沒有外部套件或建置需求。公開的是系統原始碼，不是瀏覽器保存的使用者專案。
 
-## 驗證狀態
+Node.js 可執行 `npm test` 檢查程式語法與備份驗證，`npm run build` 會複製網站至 `dist/index.html`。
 
-2026-12-12：4 項 Node 測試通過，Worker ESM 驗證通過。尚未完成正式部署、瀏覽器完整操作與 iPad 真機測試。部署推送目前受執行環境網路限制，不能將建立 Site 視為已上線。
+先前的 `worker.mjs`、`migration.sql`、`hosting.json`、`preview.mjs` 是停用的伺服器方案歷史檔，GitHub Pages 不執行它們。現行網站不連接這些檔案或任何後端 API。
 
-修正：將與瀏覽器 window.top 同名的全域函式改名，並把應用程式隔離至 IIFE；加入載入錯誤顯示，避免錯誤只留下空白畫面。
+PptxGenJS 4.0.0 內嵌於 HTML，原始授權說明保留於套件中。
