@@ -1,8 +1,8 @@
 # XUYANG STUDIO
 
-腳本與拍攝規劃系統 V3.1。正式採用 **GitHub Pages**，不使用 Netlify，不串接任何 AI API。
+腳本與拍攝規劃系統 V3.1.1。正式採用 **GitHub Pages**，不使用 Netlify，不串接任何 AI API。
 
-網站入口：https://lmc12x2.github.io/xuyang-studio/ （啟用 Pages 並部署成功後可用）。
+網站入口：https://lmc12x2.github.io/xuyang-studio/。
 
 ## 功能
 
@@ -30,3 +30,9 @@ Node.js 可執行 `npm test` 檢查程式語法與備份驗證，`npm run build`
 先前的 `worker.mjs`、`migration.sql`、`hosting.json`、`preview.mjs` 是停用的伺服器方案歷史檔，GitHub Pages 不執行它們。現行網站不連接這些檔案或任何後端 API。
 
 PptxGenJS 4.0.0 內嵌於 HTML，原始授權說明保留於套件中。
+
+## 實際驗證（2026-12-12）
+
+GitHub Pages 已成功部署。桌面瀏覽器已驗證六鏡 30 秒骨架、逐鏡編輯、鏡頭鎖定與解除、視覺選項套用、照片上傳與註記、照片綁定、版本快照、CSV 下載、JSON 備份還原，以及重新開啟分頁後保存腳本與照片。
+
+PPTX 實際下載成功；以 ZIP 與 XML 檢查確認 17 張投影片與 20 個媒體檔案可解析。無 iPad 真機測試。
