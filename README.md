@@ -1,38 +1,46 @@
-# XUYANG STUDIO
+# XUYANG STUDIO · Cloud Product V4 Alpha
 
-腳本與拍攝規劃系統 V3.1.1。正式採用 **GitHub Pages**，不使用 Netlify，不串接任何 AI API。
+這是針對小型影像／行銷團隊重做的雲端產品分支。核心流程：專案 → 需求 → 故事 → 分鏡 → 審稿交付。不使用 AI API，不使用 Netlify。
 
-網站入口：https://lmc12x2.github.io/xuyang-studio/。
+## 執行與建置
 
-## 功能
+Node.js 22+，不需要安裝第三方 npm 套件。
 
-- 多專案管理、複製、復原與命名版本。
-- 廣告、故事、訪談、教學四種規則式腳本骨架。
-- 場域照片上傳與註記，照片可綁定分鏡。
-- 逐鏡安排畫面、演員動作、台詞、秒數、場地、道具、燈位與後製。
-- 視覺選項庫：景別、機位、運鏡、構圖、燈光、調色、焦段、剪輯、素材與聲音。
-- 全片預設、逐鏡覆寫、鏡頭鎖定與排序。
-- 腳本總覽、拍攝執行順序、CSV 及 PPTX 輸出。
-- 手動創作指令整理及分鏡 JSON 匯入；沒有 AI 自動生成或圖片辨識。
+```sh
+npm test
+npm run build
+```
 
-## 資料保存
+`studio-dist/` 是 Cloudflare Pages advanced-mode 輸出；`_worker.js` 保護所有網站與靜態檔案。它需要 ASSETS binding，並且在缺少入口密碼或簽名密鑰時拒絕開放網站。
 
-照片與腳本保存在**目前裝置、目前瀏覽器**的 IndexedDB。使用網站不會把內容上傳至 GitHub。清除網站資料或使用無痕視窗可能失去內容，請定期下載備份。
+GitHub Pages 僅保留先前的原型；此分支不自動改動現有網站。不要將正式 SaaS 或此入口保護實作誤以為能在 GitHub Pages 執行。
 
-跨裝置請使用「備份」匯出 JSON，再於另一裝置「匯入」。GitHub Pages 沒有伺服器資料庫，因此此版沒有雲端同步。也不支援兩個分頁同時編輯同一份資料。
+## 雲端設定
 
-## 部署
+1. 在受控 Supabase 專案執行 `studio-schema.sql`。整份 migration 在同一個交易中，失敗應整份回滾。
+2. 開啟 Email Auth 並設定正式 Site URL 與允許的重設密碼 redirect URL。
+3. `studio-config.js` 只填專案 URL 與 publishable key；這些是公開客戶端設定。禁止放入 service_role key 或資料庫密碼。
+4. Cloudflare Pages build command：`npm run build`，output directory：`studio-dist`。
+5. 以 secret 設定 `STUDIO_ENTRY_PASSWORD`、`STUDIO_SESSION_SECRET`。簽名 secret 至少使用 32 bytes 隨機值。實際值不寫入 Git。
+6. 建議在正式主機對 `/__entry` 啟用集中式速率限制；Worker 已支援可選 `ENTRY_LIMITER` binding，並有每個 isolate 的基本失敗次數限制。單一 isolate 計數不能取代跨區域防護。
 
-GitHub → Settings → Pages → Deploy from a branch → `main` → `/ (root)`。入口是根目錄 `index.html`，沒有外部套件或建置需求。公開的是系統原始碼，不是瀏覽器保存的使用者專案。
+正式模式腳本、客戶、版本、留言及照片都走雲端 API，沒有 localStorage 或 IndexedDB 的資料降級。sessionStorage 只保存登入 session。斷線時未送出的修改保留在當前記憶體，畫面會顯示未儲存，可以下載草稿，不會宣稱已同步。
 
-Node.js 可執行 `npm test` 檢查程式語法與備份驗證，`npm run build` 會複製網站至 `dist/index.html`。
+`?preview=1` 是互動展示模式，使用虛構範例、只在記憶體運作，頂部會標示不保存。它也應部署在入口密碼保護後，不公開承載客戶資料。
 
-先前的 `worker.mjs`、`migration.sql`、`hosting.json`、`preview.mjs` 是停用的伺服器方案歷史檔，GitHub Pages 不執行它們。現行網站不連接這些檔案或任何後端 API。
+## 資料安全模型
 
-PptxGenJS 4.0.0 內嵌於 HTML，原始授權說明保留於套件中。
+- 每份專案屬於一個團隊，所有資料表啟用 RLS。
+- 專案儲存使用 RPC、版本號及資料庫 row lock，過期版本回傳 HTTP 409。
+- 圖片桶保持私有，讀取以有權限帳號換取短效簽名 URL。
+- 團隊邀請 token 只在建立時回傳，資料庫僅保存 hash，綁定收件信箱且七天失效。
+- 團隊邀請會開放工作區所有專案；不是客戶單案審閱連結。
+- 共用入口密碼只是內測閘門，不能取代帳號與資料授權。
 
-## 實際驗證（2026-12-12）
+## 狀態與驗證
 
-GitHub Pages 已成功部署。桌面瀏覽器已驗證六鏡 30 秒骨架、逐鏡編輯、鏡頭鎖定與解除、視覺選項套用、照片上傳與註記、照片綁定、版本快照、CSV 下載、JSON 備份還原，以及重新開啟分頁後保存腳本與照片。
+11 項 Node 測試通過：故事轉分鏡、時間分配、舊稿轉換、輸入驗證、CSV 安全、專業選項、伺服器密碼及 cookie、跨站阻擋、登入 refresh、衝突回報及禁止本機專案持久化。靜態建置與 JavaScript 語法檢查通過。
 
-PPTX 實際下載成功；以 ZIP 與 XML 檢查確認 17 張投影片與 20 個媒體檔案可解析。無 iPad 真機測試。
+尚未完成：雲端管理帳號登入、真實資料庫 migration、正式主機部署、實際跨帳號／跨裝置整合測試及新介面瀏覽器驗證。因此不能視為已可出售的完成品。
+
+產品決策與正式驗收標準見 [PRODUCT_PLAN.md](PRODUCT_PLAN.md)。
