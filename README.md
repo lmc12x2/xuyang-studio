@@ -59,3 +59,12 @@ Actual Studio account login, cross-device persistence, private uploads and team 
 
 ## Personal idea-planning update
 The brief screen now starts with a raw idea dump, explicit note categorization, one question at a time, and an outline of the user's own answers. Questions can be skipped and revisited. Outline-to-beat creation preserves existing beats and shots; it does not infer or generate story content. No AI APIs are used. Registration is deferred at the user's request. The preview remains memory-only; single-user cloud entry is not yet implemented and must not be represented as live persistence.
+
+## Personal cloud mode (no Studio account)
+The main site now uses the existing server-verified entry password and a same-origin private API. No email sign-up or app login is required. Projects, idea notes, story documents, clients, versions, comments and private images are persisted in Supabase through the Worker. The server fixes all requests to one personal workspace and never accepts a workspace/owner from the browser. Project updates use one conditional database update with a required revision; conflicting tabs get HTTP 409.
+
+Apply `studio-personal-setup.sql`, permit the service role to access the required application tables, and store the existing Supabase backend key in the Cloudflare encrypted variable `SUPABASE_SECRET_KEY`. Never put its value in source, public config, logs, or browser storage. Server-side source is bundled into `_worker.js`; the standalone server source and SQL are excluded from public assets. Until the secret and table access are configured, persistence fails closed with an explicit unavailable message. Existing RLS policies and private storage remain enabled.
+
+Old `?preview=1` bookmarks now open persistent mode. Disposable demonstration data is available only with `?demo=1`; this is marked as a demo and is not a fallback if cloud operations fail. Existing open preview tabs should be exported before reloading. Their memory cannot be assumed to have migrated to the cloud.
+
+Configuration and mocked tests do not replace live save/reopen, image upload and second-tab conflict verification; those checks remain pending final connection.
