@@ -56,3 +56,6 @@ Browser preview tests passed client/project creation, guided brief, free writing
 Real PostgreSQL transaction tests passed workspace/project creation, revision increment, stale/null revision rejection, malformed-document rejection, viewer read/comment versus write denial, and cross-team workspace/project/comment/photo isolation. All synthetic users and records were rolled back.
 
 Actual Studio account login, cross-device persistence, private uploads and team invitation end-to-end QA remain pending. This is an internal Alpha; see PRODUCT_PLAN.md for the commercial-readiness assessment.
+
+## Personal idea-planning update
+The brief screen now starts with a raw idea dump, explicit note categorization, one question at a time, and an outline of the user's own answers. Questions can be skipped and revisited. Outline-to-beat creation preserves existing beats and shots; it does not infer or generate story content. No AI APIs are used. Registration is deferred at the user's request. The preview remains memory-only; single-user cloud entry is not yet implemented and must not be represented as live persistence.
