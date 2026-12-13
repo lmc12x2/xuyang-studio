@@ -1,1 +1,1 @@
-{"name":"xuyang-studio","version":"3.1.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test state.test.mjs"}}
+{"name":"xuyang-studio-cloud","private":true,"version":"4.0.0-alpha.1","type":"module","engines":{"node":">=22"},"scripts":{"build":"node studio-build.mjs","test":"node --test studio-tests.mjs"}}
