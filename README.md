@@ -68,3 +68,10 @@ Apply `studio-personal-setup.sql`, permit the service role to access the require
 Old `?preview=1` bookmarks now open persistent mode. Disposable demonstration data is available only with `?demo=1`; this is marked as a demo and is not a fallback if cloud operations fail. Existing open preview tabs should be exported before reloading. Their memory cannot be assumed to have migrated to the cloud.
 
 Configuration and mocked tests do not replace live save/reopen, image upload and second-tab conflict verification; those checks remain pending final connection.
+
+## Personal cloud live verification — 2026-12-13
+The owner-approved backend table permissions and Cloudflare encrypted backend key are configured. Production has been deployed and tested in the browser without Studio signup or account login. Entry-password locking remains enabled.
+
+Live tests passed: project creation; raw ideas and note cards saved then read from a new tab; story/shot save; private PNG upload, caption and shot association surviving a new tab; named version readback; stale-tab HTTP 409 with downloadable draft and reload-latest recovery; copied project with independent image identity and preserved caption; cloud PPTX export containing the actual PNG; lock/unlock preserving projects; and direct private image access denied while locked. The old `?preview=1` URL also enters persistent mode.
+
+Synthetic QA projects and their copies were archived, preserving recovery. The permanent empty project `我的第一個故事` is ready. These tests confirm the personal cloud workflow, not complete commercial SaaS readiness or data durability guarantees. No AI API is integrated.
