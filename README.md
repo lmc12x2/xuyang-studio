@@ -44,3 +44,6 @@ GitHub Pages 僅保留先前的原型；此分支不自動改動現有網站。�
 尚未完成：雲端管理帳號登入、真實資料庫 migration、正式主機部署、實際跨帳號／跨裝置整合測試及新介面瀏覽器驗證。因此不能視為已可出售的完成品。
 
 產品決策與正式驗收標準見 [PRODUCT_PLAN.md](PRODUCT_PLAN.md)。
+
+## Cloud setup checkpoint — 2026-12-13
+Supabase project `xyxhonfwmsbxaolwjojn` (Tokyo) now has the initial schema deployed: 8 tables with RLS enabled and private `studio-assets` storage. SQL checks returned false for anonymous project reads, direct authenticated project updates, client workspace reassignment, and malformed empty documents. Browser publishable key is configured; no database password or server key is included. Hosted end-to-end authentication, storage and team-isolation tests remain pending. Cloudflare login is required to continue deployment.
