@@ -47,3 +47,12 @@ GitHub Pages 僅保留先前的原型；此分支不自動改動現有網站。�
 
 ## Cloud setup checkpoint — 2026-12-13
 Supabase project `xyxhonfwmsbxaolwjojn` (Tokyo) now has the initial schema deployed: 8 tables with RLS enabled and private `studio-assets` storage. SQL checks returned false for anonymous project reads, direct authenticated project updates, client workspace reassignment, and malformed empty documents. Browser publishable key is configured; no database password or server key is included. Hosted end-to-end authentication, storage and team-isolation tests remain pending. Cloudflare login is required to continue deployment.
+
+## Deployment and QA checkpoint — 2026-12-13
+Production: https://xuyang-studio.pages.dev/ . Cloudflare Pages builds `product-cloud-v4` using `npm run build` → `studio-dist`. Administrator saved encrypted entry secrets; browser entry-password verification passed. Pages Functions fails closed. Supabase Site URL is production.
+
+Browser preview tests passed client/project creation, guided brief, free writing into three 20-second beats, storyboard settings, comments, named versions, PPTX and CSV download. PPTX ZIP/XML validation found 13 slides; CSV had five shot records. Technical panels stay open and duration editing preserves numeric totals. Mobile DOM width was 375px with no horizontal overflow. Photo embedding requires the current renderer/CSP fix and renewed file-content verification.
+
+Real PostgreSQL transaction tests passed workspace/project creation, revision increment, stale/null revision rejection, malformed-document rejection, viewer read/comment versus write denial, and cross-team workspace/project/comment/photo isolation. All synthetic users and records were rolled back.
+
+Actual Studio account login, cross-device persistence, private uploads and team invitation end-to-end QA remain pending. This is an internal Alpha; see PRODUCT_PLAN.md for the commercial-readiness assessment.
